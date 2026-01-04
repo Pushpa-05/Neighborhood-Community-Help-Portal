@@ -1,0 +1,90 @@
+<div class="terminal-container">
+  <div class="hud-frame top-left"></div>
+  <div class="hud-frame top-right"></div>
+  <div class="hud-frame bottom-left"></div>
+  <div class="hud-frame bottom-right"></div>
+
+  <div class="scanner-gate">
+    <div class="scan-line"></div>
+  </div>
+
+  <div class="terminal-card wide fade-in">
+    <div class="terminal-header">
+      <div class="status-badge">
+        <span class="pulse-dot"></span>
+        {{ 'REG.IDENTITY_PROTOCOL' | translate }}
+      </div>
+      <h1 class="terminal-title">{{ 'REG.REGISTER_TITLE' | translate }}</h1>
+      <div class="auth-protocol">{{ 'REG.SYSTEM_MODULE' | translate }}</div>
+    </div>
+
+    <form [formGroup]="registrationForm" (ngSubmit)="onSubmit()" class="terminal-form">
+
+      <div class="form-grid">
+        <div class="input-field">
+          <div class="field-label">{{ 'REG.NAME_LABEL' | translate }}</div>
+          <input formControlName="name" type="text" spellcheck="false" autocomplete="off">
+          <div class="field-bar"></div>
+        </div>
+
+        <div class="input-field">
+          <div class="field-label">{{ 'REG.EMAIL_LABEL' | translate }}</div>
+          <input formControlName="email" type="email" spellcheck="false" autocomplete="off">
+          <div class="field-bar"></div>
+        </div>
+      </div>
+
+      <div class="input-field">
+        <div class="field-label">{{ 'REG.PASSWORD_LABEL' | translate }}</div>
+        <input formControlName="password" [type]="hidePassword ? 'password' : 'text'" autocomplete="off">
+        <div class="field-bar"></div>
+        <button type="button" class="eye-btn" (click)="hidePassword = !hidePassword">
+          <mat-icon>{{ hidePassword ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+      </div>
+
+      <div class="form-grid">
+        <div class="input-field">
+          <div class="field-label">{{ 'REG.ROLE_LABEL' | translate }}</div>
+          <select formControlName="role" class="neon-select">
+            <option value="Resident">{{ 'REG.ROLE_RESIDENT' | translate }}</option>
+            <option value="Helper">{{ 'REG.ROLE_HELPER' | translate }}</option>
+          </select>
+          <div class="field-bar"></div>
+        </div>
+
+        <div class="input-field">
+          <div class="field-label">{{ 'REG.LOCATION_LABEL' | translate }}</div>
+          <input formControlName="location" type="text" spellcheck="false" autocomplete="off">
+          <div class="field-bar"></div>
+        </div>
+      </div>
+
+      <div class="input-field">
+        <div class="field-label">{{ 'REG.CONTACT_LABEL' | translate }}</div>
+        <input formControlName="contact_info" type="text" spellcheck="false" autocomplete="off">
+        <div class="field-bar"></div>
+      </div>
+
+      <button type="submit" [disabled]="loading" class="auth-btn">
+        <span class="btn-text">{{ (loading ? 'REG.ENROLLING' : 'REG.ENROLL_BTN') | translate }}</span>
+        <div class="btn-glitch"></div>
+      </button>
+    </form>
+
+    <div class="terminal-footer">
+      <div class="meta-row">
+        <span>{{ 'REG.ACCOUNT_EXISTS' | translate }}</span>
+        <a routerLink="/login" class="neon-link">{{ 'REG.AUTHORIZE_LINK' | translate }}</a>
+      </div>
+      <div class="meta-row">
+        <a routerLink="/" class="dim-link">{{ 'REG.ABORT_LINK' | translate }}</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="data-decor">
+    <div class="data-col">ENC [AES-256]</div>
+    <div class="data-col">LOCAL_IP [127.0.0.1]</div>
+  </div>
+</div>

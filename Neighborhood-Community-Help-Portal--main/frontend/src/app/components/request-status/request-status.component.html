@@ -1,0 +1,74 @@
+<div class="status-container fade-in" *ngIf="request">
+
+    <div class="glass-card">
+        <div class="header-section">
+            <div class="request-meta">
+                <h2>{{ request.title }}</h2>
+                <div class="category-pill">
+                    <mat-icon>{{ getCategoryIcon(request.category) }}</mat-icon>
+                    <span>{{ request.category }}</span>
+                </div>
+            </div>
+
+            <div class="status-badge-lg" [ngClass]="request.status.toLowerCase().replace(' ', '-')">
+                {{ request.status }}
+            </div>
+        </div>
+
+        <div class="description-box">
+            <h3>Description</h3>
+            <p>{{ request.description }}</p>
+        </div>
+
+        <div class="people-grid">
+            <div class="person-card">
+                <div class="avatar-placeholder">
+                    <mat-icon>person</mat-icon>
+                </div>
+                <div class="info">
+                    <span class="label">Requested By</span>
+                    <span class="value">{{ request.resident_name }}</span>
+                </div>
+            </div>
+
+            <div class="person-card" *ngIf="request.helper_name">
+                <div class="avatar-placeholder">
+                    <mat-icon>handshake</mat-icon>
+                </div>
+                <div class="info">
+                    <span class="label">Accepted By</span>
+                    <span class="value">{{ request.helper_name }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="warning-box" *ngIf="isOwnRequest && userRole === 'Helper'">
+            <mat-icon>warning</mat-icon>
+            <span>You cannot accept your own request.</span>
+        </div>
+
+        <div class="action-buttons">
+            <button mat-raised-button color="primary" *ngIf="canAccept" (click)="onAccept()">
+                Accept Request
+            </button>
+
+            <button mat-raised-button class="btn-primary"
+                *ngIf="canComplete || (request.status === 'Accepted' && request.helper_id === userId)"
+                (click)="onNextAction()">
+                {{ nextActionLabel }}
+            </button>
+
+            <button mat-stroked-button color="warn" routerLink="/requests">
+                Back
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<div class="loading" *ngIf="loading">
+    Loading...
+</div>
+<div class="loading" *ngIf="loading">
+    Loading...
+</div>
